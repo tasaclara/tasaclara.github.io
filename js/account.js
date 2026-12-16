@@ -4,19 +4,20 @@
 (function (TC) {
   var u = TC.u, esc = u.esc, ui = TC.ui, S = TC.store;
 
-  var PRIVACY = '<h2>Política de Privacidad</h2><p class="muted">Texto de ejemplo. Revísalo con asesoría legal antes de publicar.</p>' +
-    '<h4>1. Qué datos recopilamos</h4><p>Tu correo electrónico, las categorías y productos que sigues, tus búsquedas recientes y la fecha en que aceptaste esta política. No pedimos cédula, ingresos reales ni datos bancarios.</p>' +
-    '<h4>2. Para qué los usamos</h4><p>Para crear tu cuenta, recordar tus preferencias y enviarte alertas sobre cambios de tasas o nuevos productos en las categorías que elegiste.</p>' +
-    '<h4>3. Con quién los compartimos</h4><p>No vendemos ni cedemos tus datos a entidades financieras. Solo los usan proveedores técnicos (por ejemplo, el servicio de envío de correos) bajo acuerdos de confidencialidad.</p>' +
-    '<h4>4. Cuánto tiempo los guardamos</h4><p>Mientras tu cuenta esté activa. Puedes eliminar tu cuenta y tus datos en cualquier momento desde "Mi cuenta".</p>' +
-    '<h4>5. Tus derechos</h4><p>Puedes acceder, corregir, dejar de recibir alertas o borrar tus datos. Tus preferencias, búsquedas e historial se guardan solo en tu navegador. ' +
-    (TC.api && TC.api.emailReady && TC.api.emailReady() ? 'Si activas las alertas por correo, tu correo y las categorías que elijas se guardan en nuestro servicio de envío de correos (MailerLite); puedes darte de baja con el enlace que trae cada correo.' : 'Por ahora no enviamos correos: las alertas se muestran solo dentro de la web.') + '</p>';
-  var TERMS = '<h2>Política de Uso</h2><p class="muted">Texto de ejemplo. Revísalo con asesoría legal antes de publicar.</p>' +
-    '<h4>1. Naturaleza del servicio</h4><p>' + esc(TC.config.appName) + ' es un comparador informativo independiente; no está afiliado a las entidades que muestra. Las tasas provienen de la publicación oficial del Banco Central de Bolivia y el botón "Solicitar" te lleva a la web oficial de cada entidad, donde se realiza la solicitud. No es una entidad financiera, no otorga créditos ni vende seguros, y no reemplaza la asesoría de las entidades reguladas por ASFI o APS.</p>' +
-    '<h4>2. Información referencial</h4><p>Tasas, cuotas, primas y rendimientos son estimaciones. Las condiciones finales las define cada entidad tras evaluar tu caso. Confirma siempre antes de contratar.</p>' +
-    '<h4>3. Uso permitido</h4><p>Puedes usar la plataforma y descargar reportes PDF para uso personal. No está permitido extraer datos de forma masiva ni usar la plataforma con fines fraudulentos.</p>' +
-    '<h4>4. Alertas por correo</h4><p>Al activar alertas aceptas recibir correos sobre las categorías que sigues. Puedes desactivarlas cuando quieras.</p>' +
-    '<h4>5. Cambios</h4><p>Podemos actualizar estas condiciones; te avisaremos por correo si tienes cuenta.</p>';
+  var MAIL = 'itaticreator@gmail.com', FULL = '<p><a class="link" href="terminos.html" target="_blank" rel="noopener">Leer la versión completa</a> · Contacto: <a class="link" href="mailto:' + MAIL + '">' + MAIL + '</a></p>';
+  var INTRO = '<p class="muted">' + esc(TC.config.appName) + ' es un repositorio gratuito de información financiera boliviana, disponible libremente en internet. Vigente desde el 16/12/2026.</p>';
+  var PRIVACY = '<h2>Política de Privacidad</h2>' + INTRO +
+    '<h4>1. Sin registro obligatorio</h4><p>Puedes buscar, comparar y descargar reportes sin dar ningún dato. No pedimos cédula, ingresos reales, cuentas bancarias ni contraseñas.</p>' +
+    '<h4>2. Lo que se guarda en tu navegador</h4><p>Tus categorías seguidas, búsquedas, comparaciones, idioma y, si lo escribes, tu correo. Quedan solo en tu dispositivo y puedes borrarlos desde "Alertas → Eliminar mi cuenta y datos".</p>' +
+    '<h4>3. Alertas por correo</h4><p>Solo si te suscribes: guardamos tu correo y las categorías que elijas en nuestro servicio de envío de correos (MailerLite), para avisarte de cambios de tasas o productos nuevos. No los vendemos ni los cedemos a entidades financieras. Puedes darte de baja con el enlace de cada correo.</p>' +
+    '<h4>4. Datos técnicos</h4><p>El sitio se aloja en GitHub Pages y usa Google Fonts, que pueden registrar datos de conexión como tu IP. No usamos cookies publicitarias ni seguimiento.</p>' +
+    '<h4>5. Tus derechos</h4><p>Puedes pedir acceder, corregir o eliminar tus datos escribiendo a ' + MAIL + '. Respetamos los artículos 21 y 130 de la Constitución Política del Estado.</p>' + FULL;
+  var TERMS = '<h2>Política de Uso</h2>' + INTRO +
+    '<h4>1. Qué es</h4><p>Un repositorio informativo e independiente. No somos un banco ni una entidad financiera, no damos créditos ni vendemos productos, y no estamos afiliados al BCB, la ASFI, la APS ni a las entidades que mostramos.</p>' +
+    '<h4>2. Información pública con fuente</h4><p>Las tasas son promedios ponderados publicados por el Banco Central de Bolivia, no ofertas personalizadas. Cuotas y rendimientos son estimaciones. La fuente válida es siempre la entidad: confirma antes de contratar.</p>' +
+    '<h4>3. No es asesoramiento financiero</h4><p>El contenido es informativo y educativo. Las decisiones que tomes son tu responsabilidad.</p>' +
+    '<h4>4. Uso libre</h4><p>Puedes consultar, descargar, imprimir y compartir la información libremente. Si reutilizas los datos, cita la fuente original. No está permitido usar la plataforma con fines ilícitos o engañosos.</p>' +
+    '<h4>5. Correcciones</h4><p>Si ves un dato equivocado o eres una entidad que quiere actualizar su información, escribe a ' + MAIL + '.</p>' + FULL;
 
   function policy(which) { ui.modal(which === 'privacy' ? PRIVACY : TERMS, { label: which === 'privacy' ? 'Política de Privacidad' : 'Política de Uso' }); }
 

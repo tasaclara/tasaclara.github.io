@@ -28,7 +28,7 @@ jobs:
         run: |
           grep -q "mode: 'produccion'" js/config.js || { echo "::error::js/config.js no está en modo produccion"; exit 1; }
           mkdir -p _site
-          cp -r index.html css js vendor data _site/
+          cp -r index.html terminos.html css js vendor data _site/
           mkdir -p _site/audio && cp audio/manifest.json _site/audio/
           for d in audio/*/; do [ -n "$(ls -A "$d" 2>/dev/null)" ] && cp -r "$d" _site/audio/; done
           touch _site/.nojekyll

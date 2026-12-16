@@ -23,7 +23,7 @@ const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.HOST || '127.0.0.1';
 const SUBS_FILE = path.join(__dirname, 'subscriptions.json');
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
-const PUBLIC_FILES = new Set(['/index.html', '/favicon.ico', '/robots.txt', '/sitemap.xml']);
+const PUBLIC_FILES = new Set(['/index.html', '/terminos.html', '/favicon.ico', '/robots.txt', '/sitemap.xml']);
 const PUBLIC_DIRS = ['/css/', '/js/', '/vendor/', '/data/', '/audio/', '/img/'];
 const MAX_BODY = 10 * 1024;
 
