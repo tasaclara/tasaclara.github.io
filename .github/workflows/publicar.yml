@@ -28,11 +28,11 @@ jobs:
         run: |
           grep -q "mode: 'produccion'" js/config.js || { echo "::error::js/config.js no está en modo produccion"; exit 1; }
           mkdir -p _site
-          cp -r index.html terminos.html css js vendor data _site/
+          cp -r index.html terminos.html manifest.webmanifest sitemap.xml img css js vendor data _site/
           mkdir -p _site/audio && cp audio/manifest.json _site/audio/
           for d in audio/*/; do [ -n "$(ls -A "$d" 2>/dev/null)" ] && cp -r "$d" _site/audio/; done
           touch _site/.nojekyll
-          printf 'User-agent: *\nAllow: /\n' > _site/robots.txt
+          printf 'User-agent: *\nAllow: /\nSitemap: https://tasaclara.github.io/tasaclara/sitemap.xml\n' > _site/robots.txt
           du -sh _site
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
