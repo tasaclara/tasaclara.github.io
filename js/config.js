@@ -23,9 +23,24 @@
     // incrustado que crees en MailerLite (ver README, sección "Alertas por correo").
     // Mientras estén vacíos, las alertas se muestran solo dentro de la web.
     mailerlite: {
-      accountId: '',          // número de cuenta, aparece en la dirección del formulario
-      formId: '',             // número del formulario incrustado
-      groups: {}              // id de categoría -> id del grupo de MailerLite. Ej.: { dpf: '123456' }
+      accountId: '2872413',            // cuenta de MailerLite (dato público del formulario)
+      formId: '207013029825480519',    // formulario incrustado "TasaClara · Alertas de tasas"
+      // id de categoría -> grupo de MailerLite. Cada correo de novedades va solo a su grupo.
+      groups: {
+        'prestamos-personales': '207013018480936225',
+        'tarjetas-credito': '207013019202356837',
+        'dpf': '207013019909096507',
+        'cuentas-ahorro': '207013020694479954',
+        'creditos-vehiculares': '207013021506078298',
+        'creditos-hipotecarios': '207013022278879049',
+        'soat': '207013023013930881',
+        'seguros-vehiculares': '207013023750031148',
+        'seguros-salud': '207013024424264931',
+        'seguros-vida': '207013025157220152',
+        'seguros-viaje': '207013025968817411',
+        'pensiones': '207013026715404192',
+        'otros': '207013027426338434'
+      }
     },
     // Días después del fin de la semana publicada por el BCB en que las tasas se consideran viejas
     staleRatesDays: 21

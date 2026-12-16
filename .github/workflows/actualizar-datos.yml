@@ -51,6 +51,11 @@ jobs:
           git commit -m "Actualización automática de tasas y productos"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
           echo "cambios=si" >> "$GITHUB_OUTPUT"
+      - name: Enviar alertas por correo (MailerLite)
+        if: steps.guardar.outputs.cambios == 'si'
+        env:
+          MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+        run: node scripts/send-alerts.js --prev "$RUNNER_TEMP/anterior.json"
       - name: Avisar si falló
         if: failure()
         env:

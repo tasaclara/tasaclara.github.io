@@ -1,0 +1,22 @@
+# Prueba manual de MailerLite: crea un correo de alerta de ejemplo en BORRADOR
+# (no se envía a nadie) para revisar cómo se ve. Actions → "Probar correo" → Run workflow.
+name: Probar correo
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Crear correo de prueba en borrador
+        env:
+          MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+        run: |
+          [ -n "$MAILERLITE_API_KEY" ] || { echo "::error::Falta el secreto MAILERLITE_API_KEY"; exit 1; }
+          node scripts/send-alerts.js --test
