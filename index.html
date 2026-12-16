@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TasaClara Bolivia</title>
+<meta name="description" content="Compara préstamos, tarjetas de crédito y débito, DPF, ahorros, seguros, créditos productivos y bonos en Bolivia. Montos en bolivianos, PDF al instante y educación financiera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+<header class="top">
+  <div class="wrap top-in">
+    <label class="lang" title="Idioma · Aru · Simi · Ñe’ẽ"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg><span class="sr" data-i18n="lang">Idioma</span><b class="lang-code" id="lang-code" aria-hidden="true">ES</b><select id="lang"></select></label>
+    <button id="audio-btn" class="audio-btn" type="button" aria-pressed="false" aria-label="Escuchar" title="Escuchar"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10"/></svg><span class="audio-t">Escuchar</span></button>
+    <a class="logo" href="#inicio" aria-label="TasaClara Bolivia, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="#0b5d63"/><path d="M11 27l6-7 5 4 8-11" fill="none" stroke="#3fd6cc" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="13" r="3" fill="#f2545b"/></svg>
+      <span>Tasa<b>Clara</b><small>Bolivia</small></span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#inicio" data-nav="inicio" data-i18n="home">Inicio</a>
+      <a href="#comparar" data-nav="comparar"><span data-i18n="compare">Comparar</span> <i class="nb" data-badge="cmp" hidden></i></a>
+      <a href="#bonos" data-nav="bonos" data-i18n="bonds">Bonos</a>
+      <a href="#alertas" data-nav="alertas"><span data-i18n="alerts">Alertas</span> <i class="nb" data-badge="al" hidden></i></a>
+      <a href="#educacion" data-nav="educacion" data-i18n="learn">Aprende</a>
+    </nav>
+    <a class="btn invest-btn" href="#invertir" data-nav="invertir"><svg class="ico sm" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span data-i18n="invest">Invertir en Bolsa</span><b class="inv-short" aria-hidden="true">BBV</b></a>
+    <button id="acct" class="btn cta acct" type="button">Crear cuenta</button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><div class="wrap loading">Cargando…</div></main>
+
+<div id="tray" class="tray" hidden></div>
+
+<nav class="tabbar" aria-label="Navegación móvil">
+  <a href="#inicio" data-nav="inicio"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22L24 7l18 15M11 19v21h26V19"/></svg><span data-i18n="home">Inicio</span></a>
+  <a href="#comparar" data-nav="comparar"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="6" y="8" width="14" height="32" rx="2"/><rect x="28" y="8" width="14" height="32" rx="2"/></svg><span data-i18n="compare">Comparar</span><i class="nb" data-badge="cmp" hidden></i></a>
+  <a href="#bonos" data-nav="bonos"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M29 18c-1-2-3-3-5-3-3 0-5 2-5 4 0 5 10 3 10 9 0 2-2 4-5 4-2 0-4-1-5-3M24 12v3M24 33v3"/></svg><span data-i18n="bonds">Bonos</span></a>
+  <a href="#alertas" data-nav="alertas"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 33V21a12 12 0 0124 0v12l3 4H9z"/><path d="M20 40a4 4 0 008 0"/></svg><span data-i18n="alerts">Alertas</span><i class="nb" data-badge="al" hidden></i></a>
+  <a href="#educacion" data-nav="educacion"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 10c6-2 12-1 18 3 6-4 12-5 18-3v28c-6-2-12-1-18 3-6-4-12-5-18-3z"/><path d="M24 13v28"/></svg><span data-i18n="learn">Aprende</span></a>
+</nav>
+
+<footer class="foot band">
+  <div class="wrap foot-in">
+    <div><b>TasaClara Bolivia</b><p>Comparador informativo de productos financieros. No somos una entidad financiera: confirma tasas y condiciones con cada entidad regulada por ASFI o APS.</p></div>
+    <div><p>Tasas: <a class="link" id="src-link" target="_blank" rel="noopener">Banco Central de Bolivia</a> (<span id="src-week"></span>). Dólar oficial BCB: <span id="fx"></span> por USD.</p>
+      <p class="fine" id="data-status" role="status"></p>
+      <p><a href="#invertir" data-i18n="investLong">Invertir en la Bolsa Boliviana de Valores</a> · <a href="#bonos" data-i18n="bonds">Bonos</a></p>
+      <p><button class="link" data-pol="privacy">Política de Privacidad</button> · <button class="link" data-pol="terms">Política de Uso</button></p></div>
+  </div>
+</footer>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/i18n-ui.js"></script>
+<script src="js/data/categories.js"></script>
+<script src="js/data/entities.js"></script>
+<script src="js/data/live-data.js"></script>
+<script src="js/data/cards.js"></script>
+<script src="js/data/programs.js"></script>
+<script src="js/data/products.js"></script>
+<script src="js/data/education.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/api.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/account.js"></script>
+<script src="js/views/search.js"></script>
+<script src="js/views/compare.js"></script>
+<script src="js/views/pages.js"></script>
+<script src="js/views/extra.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/jspdf.plugin.autotable.min.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/translate.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

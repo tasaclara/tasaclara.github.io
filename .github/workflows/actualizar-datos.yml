@@ -1,0 +1,69 @@
+# 2) ACTUALIZACIÓN: todos los días a las 7:00 y 15:00 de Bolivia (11:00 y 19:00 UTC)
+#    baja tasas del BCB, dólar oficial y productos nuevos. Solo guarda si los datos pasan
+#    el validador; si no, no guarda ni publica y abre un aviso (issue) en el repositorio.
+name: Actualizar datos
+on:
+  schedule:
+    - cron: '0 11,19 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: tasaclara-datos      # nunca dos actualizaciones a la vez
+  cancel-in-progress: false
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write          # solo para guardar los datos nuevos
+      issues: write            # solo para avisar si algo falla
+    outputs:
+      cambios: ${{ steps.guardar.outputs.cambios }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Guardar copia de los datos actuales
+        run: cp data/live-data.json "$RUNNER_TEMP/anterior.json"
+      - name: Ejecutar actualizador
+        id: actualizar
+        # Código 0 = todo bien. Código 2 = alguna fuente no respondió: se conservan sus datos
+        # anteriores y el estado de esa fuente queda marcado como "error" con la fecha del
+        # último dato correcto, para que la web NO los presente como recién actualizados.
+        run: |
+          set +e
+          node scripts/update-data.js
+          code=$?
+          echo "codigo=$code" >> "$GITHUB_OUTPUT"
+          if [ $code -eq 2 ]; then echo "::warning title=Actualizador::Alguna fuente no respondió; se conservan sus datos anteriores."; exit 0; fi
+          exit $code
+      - name: Validar antes de guardar
+        run: node scripts/validate-data.js --prev "$RUNNER_TEMP/anterior.json"
+      - name: Guardar cambios
+        id: guardar
+        run: |
+          git config user.name "tasaclara-bot"
+          git config user.email "tasaclara-bot@users.noreply.github.com"
+          git add js/data/live-data.js data/live-data.json
+          if git diff --cached --quiet; then echo "cambios=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Actualización automática de tasas y productos"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 10; done
+          echo "cambios=si" >> "$GITHUB_OUTPUT"
+      - name: Avisar si falló
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash .github/scripts/avisar-falla.sh "Falló la actualización de datos" "No se guardó ni publicó nada; la web sigue mostrando los datos anteriores."
+
+  publicar:
+    needs: actualizar
+    if: needs.actualizar.outputs.cambios == 'si'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      issues: write
+    uses: ./.github/workflows/publicar.yml

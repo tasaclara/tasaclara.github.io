@@ -1,0 +1,78 @@
+# 3) PUBLICACIÓN en GitHub Pages: valida, arma la versión de producción, publica y
+#    comprueba que la web responde. Corre con cada cambio en main y tras cada actualización.
+#    Requisito único: Settings > Pages > Source = "GitHub Actions".
+name: Publicar
+on:
+  push:
+    branches: [main]
+  workflow_call: {}
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: tasaclara-pages
+  cancel-in-progress: false
+jobs:
+  validar:
+    uses: ./.github/workflows/validar.yml
+
+  armar:
+    needs: validar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main            # tras una actualización, publica los datos recién guardados
+      - name: Armar la versión de producción
+        run: |
+          grep -q "mode: 'produccion'" js/config.js || { echo "::error::js/config.js no está en modo produccion"; exit 1; }
+          mkdir -p _site
+          cp -r index.html css js vendor data _site/
+          mkdir -p _site/audio && cp audio/manifest.json _site/audio/
+          for d in audio/*/; do [ -n "$(ls -A "$d" 2>/dev/null)" ] && cp -r "$d" _site/audio/; done
+          touch _site/.nojekyll
+          printf 'User-agent: *\nAllow: /\n' > _site/robots.txt
+          du -sh _site
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  desplegar:
+    needs: armar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  comprobar:
+    needs: desplegar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Comprobar que la web publicada responde
+        env:
+          URL: ${{ needs.desplegar.outputs.url }}
+        run: bash .github/scripts/comprobar-web.sh "$URL"
+      - name: Avisar si falló
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash .github/scripts/avisar-falla.sh "La web publicada no responde bien" "La publicación terminó, pero la comprobación de la web falló."

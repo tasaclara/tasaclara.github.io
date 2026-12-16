@@ -1,0 +1,17 @@
+{
+  "name": "tasaclara-bolivia",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Comparador de productos financieros de Bolivia con tasas oficiales del BCB",
+  "scripts": {
+    "start": "node server/server.js",
+    "start:auto": "UPDATE_EVERY_HOURS=12 node server/server.js",
+    "update": "node scripts/update-data.js",
+    "update:rates": "node scripts/update-data.js --no-crawl",
+    "validate": "node scripts/validate-data.js",
+    "test": "node scripts/validate-data.js && bash .github/scripts/prueba-servidor.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
