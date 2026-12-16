@@ -17,7 +17,7 @@ const { boDate } = require('./lib/dates');
 
 const ROOT = path.resolve(__dirname, '..');
 const API = 'https://connect.mailerlite.com/api';
-const SITE = (process.env.SITE_URL || 'https://tasaclara.github.io/tasaclara/').replace(/\/?$/, '/');
+const SITE = (process.env.SITE_URL || 'https://tasaclara.github.io/').replace(/\/?$/, '/');
 const LANG_ES_LATAM = 9;       // "Español (Latinoamérica)" para el texto de baja
 const MAX_CAMPAIGNS = 13;      // como máximo una por categoría en cada ejecución
 const MAX_ITEMS = 12;          // novedades por correo
