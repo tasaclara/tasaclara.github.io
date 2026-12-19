@@ -4,27 +4,27 @@
  * pas = [Caja de ahorro, DPF 30, 60, 90, 180, 360, 720, 1080, Mayor] (días). 0 = sin operaciones esa semana. */
 (function (root) {
   var live = {
-  "generatedAt": "2026-12-18T15:36:09-04:00",
+  "generatedAt": "2026-12-19T07:23:48-04:00",
   "status": {
-    "checkedAt": "2026-12-18T15:36:09-04:00",
+    "checkedAt": "2026-12-19T07:23:48-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-18T15:36:09-04:00",
+        "checkedAt": "2026-12-19T07:23:48-04:00",
         "status": "error",
         "error": "No se pudo leer la semana de la publicación (\"Semana del 30 al 6 de diciembre de 2026\")",
         "updatedAt": "2026-12-04T17:20:00-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-18T15:36:09-04:00",
+        "checkedAt": "2026-12-19T07:23:48-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-18T15:36:09-04:00",
-        "updatedAt": "2026-12-18T07:28:52-04:00"
+        "lastSuccessAt": "2026-12-19T07:23:48-04:00",
+        "updatedAt": "2026-12-19T07:23:48-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-18T15:36:09-04:00",
+        "checkedAt": "2026-12-19T07:23:48-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-18T15:36:09-04:00",
-        "updatedAt": "2026-12-16T15:30:18-04:00",
+        "lastSuccessAt": "2026-12-19T07:23:48-04:00",
+        "updatedAt": "2026-12-19T07:23:48-04:00",
         "failedEntities": [
           "bnb",
           "bmsc",
@@ -41,7 +41,7 @@
         ]
       }
     },
-    "newChanges": 0
+    "newChanges": 1
   },
   "rates": {
     "source": "Banco Central de Bolivia - Información sobre el interés (tasas activas y pasivas efectivas)",
@@ -1067,10 +1067,10 @@
     "validTo": "2026-11-22"
   },
   "exchangeRate": {
-    "value": 11.75,
-    "vigencia": "viernes 18 de diciembre de 2026",
-    "validFrom": "2026-12-18",
-    "fetchedAt": "2026-12-18T07:28:55-04:00",
+    "value": 11.74,
+    "vigencia": "del sábado 19 de diciembre de 2026 al lunes 21 de diciembre de 2026",
+    "validFrom": "2026-12-19",
+    "fetchedAt": "2026-12-19T07:23:50-04:00",
     "source": "Banco Central de Bolivia - Tipo de cambio oficial (TCO)",
     "url": "https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php"
   },
@@ -1794,6 +1794,16 @@
       "firstSeen": "2026-12-16",
       "baseline": true,
       "isNew": false
+    },
+    {
+      "id": "9965e62a89",
+      "entity": "union",
+      "cat": "soat",
+      "name": "COMPRA TU SOAT CON YASTA Y GANA BS. 5",
+      "url": "https://www.bancounion.com.bo/CompraSoatConYasta",
+      "firstSeen": "2026-12-19",
+      "baseline": false,
+      "isNew": true
     },
     {
       "id": "13d29fa9f5",
@@ -2706,7 +2716,18 @@
       "isNew": false
     }
   ],
-  "changes": []
+  "changes": [
+    {
+      "id": "p-9965e62a89",
+      "type": "nuevo-producto",
+      "entity": "union",
+      "cat": "soat",
+      "date": "2026-12-19",
+      "url": "https://www.bancounion.com.bo/CompraSoatConYasta",
+      "title": "Nuevo producto en Banco Unión: COMPRA TU SOAT CON YASTA Y GANA BS. 5",
+      "text": "Detectado en su web oficial. Puedes solicitarlo desde TasaClara."
+    }
+  ]
 };
   root.TC = root.TC || {};
   root.TC.data = root.TC.data || {};
