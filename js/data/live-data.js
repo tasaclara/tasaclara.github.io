@@ -4,26 +4,26 @@
  * pas = [Caja de ahorro, DPF 30, 60, 90, 180, 360, 720, 1080, Mayor] (días). 0 = sin operaciones esa semana. */
 (function (root) {
   var live = {
-  "generatedAt": "2026-12-20T15:33:08-04:00",
+  "generatedAt": "2026-12-21T07:38:12-04:00",
   "status": {
-    "checkedAt": "2026-12-20T15:33:08-04:00",
+    "checkedAt": "2026-12-21T07:38:12-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-20T15:33:08-04:00",
+        "checkedAt": "2026-12-21T07:38:12-04:00",
         "status": "error",
         "error": "No se pudo leer la semana de la publicación (\"Semana del 30 al 6 de diciembre de 2026\")",
         "updatedAt": "2026-12-04T17:20:00-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-20T15:33:08-04:00",
+        "checkedAt": "2026-12-21T07:38:12-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-20T15:33:08-04:00",
+        "lastSuccessAt": "2026-12-21T07:38:12-04:00",
         "updatedAt": "2026-12-19T07:23:48-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-20T15:33:08-04:00",
+        "checkedAt": "2026-12-21T07:38:12-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-20T15:33:08-04:00",
+        "lastSuccessAt": "2026-12-21T07:38:12-04:00",
         "updatedAt": "2026-12-19T07:23:48-04:00",
         "failedEntities": [
           "bnb",
