@@ -4,26 +4,26 @@
  * pas = [Caja de ahorro, DPF 30, 60, 90, 180, 360, 720, 1080, Mayor] (días). 0 = sin operaciones esa semana. */
 (function (root) {
   var live = {
-  "generatedAt": "2026-12-23T15:39:59-04:00",
+  "generatedAt": "2026-12-24T07:38:14-04:00",
   "status": {
-    "checkedAt": "2026-12-23T15:39:59-04:00",
+    "checkedAt": "2026-12-24T07:38:14-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-23T15:39:59-04:00",
+        "checkedAt": "2026-12-24T07:38:14-04:00",
         "status": "ok",
         "updatedAt": "2026-12-22T15:40:56-04:00",
-        "lastSuccessAt": "2026-12-23T15:39:59-04:00"
+        "lastSuccessAt": "2026-12-24T07:38:14-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-23T15:39:59-04:00",
+        "checkedAt": "2026-12-24T07:38:14-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-23T15:39:59-04:00",
-        "updatedAt": "2026-12-23T07:33:39-04:00"
+        "lastSuccessAt": "2026-12-24T07:38:14-04:00",
+        "updatedAt": "2026-12-24T07:38:14-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-23T15:39:59-04:00",
+        "checkedAt": "2026-12-24T07:38:14-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-23T15:39:59-04:00",
+        "lastSuccessAt": "2026-12-24T07:38:14-04:00",
         "updatedAt": "2026-12-19T07:23:48-04:00",
         "failedEntities": [
           "bnb",
@@ -2832,10 +2832,10 @@
     }
   },
   "exchangeRate": {
-    "value": 11.67,
-    "vigencia": "miércoles 23 de diciembre de 2026",
-    "validFrom": "2026-12-23",
-    "fetchedAt": "2026-12-23T07:33:41-04:00",
+    "value": 11.68,
+    "vigencia": "jueves 24 de diciembre de 2026",
+    "validFrom": "2026-12-24",
+    "fetchedAt": "2026-12-24T07:38:16-04:00",
     "source": "Banco Central de Bolivia - Tipo de cambio oficial (TCO)",
     "url": "https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php"
   },
