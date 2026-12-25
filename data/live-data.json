@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-24T15:36:41-04:00",
+  "generatedAt": "2026-12-25T07:31:42-04:00",
   "status": {
-    "checkedAt": "2026-12-24T15:36:41-04:00",
+    "checkedAt": "2026-12-25T07:31:42-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-24T15:36:41-04:00",
+        "checkedAt": "2026-12-25T07:31:42-04:00",
         "status": "ok",
         "updatedAt": "2026-12-22T15:40:56-04:00",
-        "lastSuccessAt": "2026-12-24T15:36:41-04:00"
+        "lastSuccessAt": "2026-12-25T07:31:42-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-24T15:36:41-04:00",
+        "checkedAt": "2026-12-25T07:31:42-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-24T15:36:41-04:00",
-        "updatedAt": "2026-12-24T07:38:14-04:00"
+        "lastSuccessAt": "2026-12-25T07:31:42-04:00",
+        "updatedAt": "2026-12-25T07:31:42-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-24T15:36:41-04:00",
+        "checkedAt": "2026-12-25T07:31:42-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-24T15:36:41-04:00",
+        "lastSuccessAt": "2026-12-25T07:31:42-04:00",
         "updatedAt": "2026-12-19T07:23:48-04:00",
         "failedEntities": [
           "bnb",
@@ -2828,9 +2828,9 @@
   },
   "exchangeRate": {
     "value": 11.68,
-    "vigencia": "jueves 24 de diciembre de 2026",
-    "validFrom": "2026-12-24",
-    "fetchedAt": "2026-12-24T07:38:16-04:00",
+    "vigencia": "del viernes 25 de diciembre de 2026 al lunes 28 de diciembre de 2026",
+    "validFrom": "2026-12-25",
+    "fetchedAt": "2026-12-25T07:31:43-04:00",
     "source": "Banco Central de Bolivia - Tipo de cambio oficial (TCO)",
     "url": "https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php"
   },
@@ -4126,21 +4126,21 @@
       "isNew": false
     },
     {
-      "id": "d9ab8a3a2a",
-      "entity": "fortaleza",
-      "cat": "otros",
-      "name": "Para tu negocio",
-      "url": "https://www.bancofortaleza.com.bo/para-tu-negocio-banca-pyme-y-micro",
-      "firstSeen": "2026-12-16",
-      "baseline": true,
-      "isNew": false
-    },
-    {
       "id": "33bdec00fc",
       "entity": "fortaleza",
       "cat": "cuentas-ahorro",
       "name": "Cuentas y Ahorros",
       "url": "https://www.bancofortaleza.com.bo//para-ti-banca-personas",
+      "firstSeen": "2026-12-16",
+      "baseline": true,
+      "isNew": false
+    },
+    {
+      "id": "d9ab8a3a2a",
+      "entity": "fortaleza",
+      "cat": "otros",
+      "name": "Préstamos",
+      "url": "https://www.bancofortaleza.com.bo/para-tu-negocio-banca-pyme-y-micro",
       "firstSeen": "2026-12-16",
       "baseline": true,
       "isNew": false
@@ -4171,16 +4171,6 @@
       "cat": "tarjetas-credito",
       "name": "Tarjeta de Crédito",
       "url": "https://www.bancofortaleza.com.bo//para-empresas-banca-empresas",
-      "firstSeen": "2026-12-16",
-      "baseline": true,
-      "isNew": false
-    },
-    {
-      "id": "c1c7c57e11",
-      "entity": "fortaleza",
-      "cat": "dpf",
-      "name": "Ver más",
-      "url": "https://www.bancofortaleza.com.bo/dpf-vehiculo-ya",
       "firstSeen": "2026-12-16",
       "baseline": true,
       "isNew": false
