@@ -31,18 +31,26 @@
       opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></div>';
   }
 
+  /* En DPF y ahorro la entidad te paga a ti: conviene la tasa más alta.
+   * En créditos y tarjetas pagas tú: conviene la más baja. */
+  TC.search.paysYou = function (cat) { return ['deposit', 'savings', 'pension'].indexOf(cat.calc) > -1; };
+
   /* Calcula y ordena resultados */
   TC.search.results = function (cat, q, list) {
     var rows = list.map(function (p) { return { p: p, r: TC.calc.compute(cat, p, q) }; })
       .filter(function (x) { return q.entity === 'all' || x.p.entity === q.entity; });
-    var dir = rows[0] && rows[0].r.primary && rows[0].r.primary.better === 'high' ? -1 : 1;
+    var dir = TC.search.paysYou(cat) ? -1 : 1;
+    /* Los valores ausentes siempre van al final, sea cual sea la dirección */
+    function byValue(av, bv) {
+      if (av == null || bv == null) return (av == null ? 1 : 0) - (bv == null ? 1 : 0);
+      return dir * (av - bv);
+    }
     rows.sort(function (a, b) {
       if (a.r.eligible !== b.r.eligible) return a.r.eligible ? -1 : 1;
       if (q.sort === 'entity') return ui.entity(a.p.entity).name.localeCompare(ui.entity(b.p.entity).name, 'es');
-      if (q.sort === 'rate') return (a.r.rate || 0) - (b.r.rate || 0);
+      if (q.sort === 'rate') return byValue(a.r.rate, b.r.rate);
       if (a.r.sortKey != null || b.r.sortKey != null) return (a.r.sortKey != null ? a.r.sortKey : 2e6) - (b.r.sortKey != null ? b.r.sortKey : 2e6);
-      var av = a.r.primary && a.r.primary.value != null ? a.r.primary.value : Infinity, bv = b.r.primary && b.r.primary.value != null ? b.r.primary.value : Infinity;
-      return dir * (av - bv);
+      return byValue(a.r.primary && a.r.primary.value, b.r.primary && b.r.primary.value);
     });
     return rows;
   };
@@ -198,7 +206,7 @@
       box.innerHTML =
         '<div class="res-head"><div><h2>' + ok + ' de ' + rows.length + ' productos cumplen tu búsqueda</h2><p class="muted">' + (cat.calc === 'cards' ? 'Webs oficiales de los bancos · revisadas el ' + esc(TC.data.cardsChecked) : 'Tasas oficiales del BCB · ' + esc(TC.data.live.rates.week) + ' · <a href="' + esc(TC.data.live.rates.page) + '" target="_blank" rel="noopener">ver fuente</a>') + '</p></div>' +
         '<div class="res-tools">' +
-          '<label class="sort"><span>Ordenar</span><select id="f-sort">' + [['best', 'Mejor resultado'], ['rate', 'Tasa más baja'], ['entity', 'Entidad A-Z']].map(function (o) { return '<option value="' + o[0] + '"' + (q.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+          '<label class="sort"><span>Ordenar</span><select id="f-sort">' + [['best', 'Mejor resultado'], ['rate', TC.search.paysYou(cat) ? 'Tasa más alta' : 'Tasa más baja'], ['entity', 'Entidad A-Z']].map(function (o) { return '<option value="' + o[0] + '"' + (q.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
           '<button class="btn soft" id="follow" aria-pressed="' + following + '">' + ui.icon('bell', 'sm') + (following ? 'Siguiendo' : 'Seguir categoría') + '</button>' +
           '<button class="btn cta" id="pdf">' + esc(TC.t('pdf')) + '</button>' +
         '</div></div>' +

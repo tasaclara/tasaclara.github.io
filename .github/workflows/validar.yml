@@ -23,5 +23,7 @@ jobs:
           find js scripts server -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Validador financiero de datos
         run: node scripts/validate-data.js
+      - name: Orden de los resultados
+        run: node scripts/probar-orden.js
       - name: Prueba de seguridad del servidor local
         run: bash .github/scripts/prueba-servidor.sh

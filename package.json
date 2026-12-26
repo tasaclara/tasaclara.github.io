@@ -9,7 +9,7 @@
     "update": "node scripts/update-data.js",
     "update:rates": "node scripts/update-data.js --no-crawl",
     "validate": "node scripts/validate-data.js",
-    "test": "node scripts/validate-data.js && bash .github/scripts/prueba-servidor.sh"
+    "test": "node scripts/validate-data.js && node scripts/probar-orden.js && bash .github/scripts/prueba-servidor.sh"
   },
   "engines": {
     "node": ">=20"
