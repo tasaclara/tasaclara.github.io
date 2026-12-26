@@ -128,6 +128,7 @@ Compara|Chikacham|Tupachiy|Embojoja
 Ordenar|Wakichaña|Ordenay|Emohenda
 Mejor resultado|Wali askïri|Aswan allin|Iporãvéva
 Tasa más baja|Juk’amp jisk’a tasa|Aswan pisi tasa|Tasa michĩvéva
+Tasa más alta|Juk’amp jach’a tasa|Aswan hatun tasa|Tasa ijyvatevéva
 Entidad A-Z|Entidad A-Z|Entidad A-Z|Entidad A-Z
 Seguir categoría|Kasta arkaña|Rikchayta qatiy|Ehupi categoría
 Siguiendo|Arkaskta|Qatichkanki|Rehupi’ýma

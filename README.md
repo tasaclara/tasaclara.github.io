@@ -125,7 +125,7 @@ Todas las cifras son estimaciones y se rotulan así en la app y en los PDF, con 
 
 | Flujo | Cuándo corre | Qué hace |
 |---|---|---|
-| `validar.yml` | En cada cambio y antes de cada publicación | Revisa la sintaxis de todo el JavaScript, ejecuta el validador financiero y prueba la seguridad del servidor local. |
+| `validar.yml` | En cada cambio y antes de cada publicación | Revisa la sintaxis de todo el JavaScript, ejecuta el validador financiero, comprueba el orden de los resultados y prueba la seguridad del servidor local. |
 | `actualizar-datos.yml` | 7:00 y 15:00 de Bolivia (11:00 y 19:00 UTC) o a mano | Ejecuta el actualizador, valida contra la versión anterior y **solo si pasa** guarda los datos y llama a la publicación. Si falla, no guarda nada y abre un aviso en *Issues* (etiqueta `falla-automatica`). |
 | `publicar.yml` | En cada cambio en `main` y tras cada actualización | Valida, arma la versión de producción (solo archivos públicos), la publica en GitHub Pages y comprueba que la web responde con los datos recién guardados. |
 
