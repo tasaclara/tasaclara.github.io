@@ -1,24 +1,24 @@
 {
-  "generatedAt": "2026-12-25T15:37:05-04:00",
+  "generatedAt": "2026-12-26T07:23:00-04:00",
   "status": {
-    "checkedAt": "2026-12-25T15:37:05-04:00",
+    "checkedAt": "2026-12-26T07:23:00-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-25T15:37:05-04:00",
+        "checkedAt": "2026-12-26T07:23:00-04:00",
         "status": "ok",
         "updatedAt": "2026-12-22T15:40:56-04:00",
-        "lastSuccessAt": "2026-12-25T15:37:05-04:00"
+        "lastSuccessAt": "2026-12-26T07:23:00-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-25T15:37:05-04:00",
+        "checkedAt": "2026-12-26T07:23:00-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-25T15:37:05-04:00",
+        "lastSuccessAt": "2026-12-26T07:23:00-04:00",
         "updatedAt": "2026-12-25T07:31:42-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-25T15:37:05-04:00",
+        "checkedAt": "2026-12-26T07:23:00-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-25T15:37:05-04:00",
+        "lastSuccessAt": "2026-12-26T07:23:00-04:00",
         "updatedAt": "2026-12-19T07:23:48-04:00",
         "failedEntities": [
           "bnb",
