@@ -50,8 +50,8 @@ p{margin:0 0 .8em}a{color:var(--teal2)}
 .link{background:none;border:0;padding:0;color:var(--teal2);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .link.danger{color:var(--coral)}
 
-/* Cabecera */
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+/* Cabecera (solo el <header>: las tarjetas "Mejor resultado" también usan la clase .top) */
+header.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-in{display:flex;align-items:center;gap:20px;min-height:68px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:21px;font-weight:600}
 .logo svg{width:38px;height:38px}.logo b{font-weight:800;color:var(--teal2)}.logo small{display:block;font-size:11px;color:var(--mute);margin-top:-4px;font-weight:600}
