@@ -32,34 +32,83 @@
     var a = ui.$('a.btn', el); a.onclick = function (e) { if (a.classList.contains('disabled')) e.preventDefault(); };
   };
 
-  /* A favor / En contra de un préstamo. Sale solo de los datos ya cargados y de los productos
-   * que se están comparando (tasa, total a pagar, moneda, requisitos publicados): no se inventa nada. */
-  function loanPoints(x, rows, q) {
-    var p = x.p, cur = q.currency || 'BOB', pros = [], cons = [];
-    function val(r, key) { var m = r.r.metrics.filter(function (k) { return k.key === key; })[0]; return m && m.value != null ? m.value : null; }
-    function range(key) {
-      var v = rows.map(function (r) { return val(r, key); }).filter(function (n) { return n != null; });
-      return v.length > 1 ? { min: Math.min.apply(null, v), max: Math.max.apply(null, v) } : null;
-    }
-    var rate = val(x, 'rate'), rates = range('rate'), total = val(x, 'total'), totals = range('total'), ratio = val(x, 'ratio');
-    if (rate != null && rates && rates.max > rates.min) {
-      if (rate === rates.min) pros.push('Tasa más baja de esta comparación');
-      if (rate === rates.max) cons.push('Tasa más alta de esta comparación');
-    }
+  /* A favor / En contra de cada producto. Sale solo de los datos ya cargados y de los productos
+   * que se están comparando (tasa, costos, moneda, requisitos publicados): no se inventa nada. */
+  function val(x, key) { var m = x.r.metrics.filter(function (k) { return k.key === key; })[0]; return m && m.value != null ? m.value : null; }
+  function range(rows, get) {
+    var v = rows.map(get).filter(function (n) { return n != null; });
+    return v.length > 1 ? { min: Math.min.apply(null, v), max: Math.max.apply(null, v) } : null;
+  }
+  /* Añade el texto que toca si el producto tiene el valor más bajo o el más alto de la comparación */
+  function extremes(x, rows, get, onMin, onMax) {
+    var v = get(x), r = range(rows, get);
+    if (v == null || !r || r.max === r.min) return;
+    if (v === r.min) onMin();
+    if (v === r.max) onMax();
+  }
+
+  function loanPoints(x, rows, q, pros, cons) {
+    var p = x.p, cur = q.currency || 'BOB', total = val(x, 'total'), ratio = val(x, 'ratio');
+    var totals = range(rows, function (r) { return val(r, 'total'); });
+    extremes(x, rows, function (r) { return val(r, 'rate'); },
+      function () { pros.push('Tasa más baja de esta comparación'); }, function () { cons.push('Tasa más alta de esta comparación'); });
     if (total != null && totals) {
       if (totals.max - total >= 1) pros.push('Pagarías ' + u.money(totals.max - total, cur, 0) + ' menos en total que con la opción más cara');
       if (total - totals.min >= 1) cons.push('Pagarías ' + u.money(total - totals.min, cur, 0) + ' más en total que con la opción más barata');
     }
     if (ratio != null && ratio <= 40) pros.push('La cuota no supera el 40 % de tu ingreso');
     if (p.currencies.length > 1) pros.push('Reporta créditos en bolivianos y en dólares');
-    (p.pros || []).forEach(function (t) { if (pros.indexOf(t) < 0) pros.push(t); });
-
     x.r.reasons.forEach(function (t) { cons.push(t); });
     if (p.info) cons.push('Tasa sin confirmar: consúltala en la entidad');
     if (p.downPayment) cons.push('Pide una cuota inicial de ' + p.downPayment + ' %');
     if (p.minIncome) cons.push('Pide un ingreso mínimo de ' + u.money(p.minIncome, 'BOB', 0));
-    if (rate != null && p.rateKind === 'TEA prom.') cons.push('La tasa es un promedio: la tuya puede ser distinta');
-    if (!p.applyUrl) cons.push('Web oficial sin verificar');
+    if (val(x, 'rate') != null && p.rateKind === 'TEA prom.') cons.push('La tasa es un promedio: la tuya puede ser distinta');
+  }
+
+  /* DPF y cuentas de ahorro: conviene la tasa más alta */
+  function savingsPoints(x, rows, q, pros, cons) {
+    var p = x.p, cur = q.currency || 'BOB';
+    var gainOf = function (r) { var g = val(r, 'gain'); return g != null ? g : val(r, 'int'); };
+    var gain = gainOf(x), gains = range(rows, gainOf);
+    extremes(x, rows, function (r) { return val(r, 'rate'); },
+      function () { cons.push('Tasa más baja de esta comparación'); }, function () { pros.push('Tasa más alta de esta comparación'); });
+    if (gain != null && gains) {
+      if (gain - gains.min >= 1) pros.push('Ganarías ' + u.money(gain - gains.min, cur, 0) + ' más que con la opción que menos paga');
+      if (gains.max - gain >= 1) cons.push('Ganarías ' + u.money(gains.max - gain, cur, 0) + ' menos que con la opción que más paga');
+    }
+    if (p.currencies.length > 1) pros.push('Reporta tasas en bolivianos y en dólares');
+    x.r.reasons.forEach(function (t) { cons.push(t); });
+    if (p.info) cons.push('Tasa sin confirmar: consúltala en la entidad');
+    if (val(x, 'rate') != null) cons.push('La tasa es un promedio: la tuya puede ser distinta');
+  }
+
+  function cardPoints(x, rows, q, pros, cons) {
+    var p = x.p, warn = p.warnings || [];
+    extremes(x, rows, function (r) { return val(r, 'rate'); },
+      function () { pros.push('Tasa más baja de esta comparación'); }, function () { cons.push('Tasa más alta de esta comparación'); });
+    if (p.maint === 0) pros.push('Sin costo de mantenimiento publicado');
+    extremes(x, rows, function (r) { return r.p.maint; },
+      function () { if (p.maint) pros.push('Mantenimiento más bajo de esta comparación'); }, function () { cons.push('Mantenimiento más alto de esta comparación'); });
+    extremes(x, rows, function (r) { return r.p.limitMax; },
+      function () {}, function () { pros.push('Límite de crédito más alto de esta comparación'); });
+    (p.benefits || []).forEach(function (t) { if (warn.indexOf(t) < 0) pros.push(t); });
+
+    x.r.reasons.forEach(function (t) { cons.push(t); });
+    if (p.minIncome && !x.r.reasons.some(function (t) { return t.indexOf('Ingreso mínimo') === 0; })) cons.push('Pide un ingreso mínimo de ' + u.money(p.minIncome, 'BOB', 0));
+    warn.forEach(function (t) { cons.push(t); });
+    if (p.info) cons.push('Tasa y costos sin confirmar: consúltalos en la entidad');
+    else {
+      if (p.kind === 'credito' && val(x, 'rate') == null) cons.push('No publica su tasa de interés');
+      if (p.maint == null) cons.push('No publica el costo de mantenimiento');
+    }
+  }
+
+  var POINTS = { loan: loanPoints, deposit: savingsPoints, savings: savingsPoints, cards: cardPoints };
+  function points(cat, x, rows, q) {
+    var p = x.p, pros = [], cons = [], add = POINTS[cat.calc];
+    if (add) add(x, rows, q, pros, cons);
+    (p.pros || []).forEach(function (t) { if (pros.indexOf(t) < 0) pros.push(t); });
+    if (add && !p.applyUrl) cons.push('Web oficial sin verificar');
     (p.cons || []).forEach(function (t) { if (cons.indexOf(t) < 0) cons.push(t); });
     return { pros: pros, cons: cons };
   }
@@ -101,8 +150,8 @@
         ['Dato de la semana', function (x) { return esc(x.p.updated); }],
         ['Requisitos', function (x) { return li(x.p.requirements); }],
         ['Beneficios', function (x) { return li(x.p.benefits); }],
-        ['A favor', function (x) { return li(cat.calc === 'loan' ? loanPoints(x, rows, q).pros : x.p.pros); }],
-        ['En contra', function (x) { return li(cat.calc === 'loan' ? loanPoints(x, rows, q).cons : x.p.cons); }],
+        ['A favor', function (x) { return li(points(cat, x, rows, q).pros); }],
+        ['En contra', function (x) { return li(points(cat, x, rows, q).cons); }],
         ['Condiciones', function (x) { return esc(x.p.conditions || '—'); }],
         ['¿Cumple tu búsqueda?', function (x) { return x.r.eligible ? '<span class="ok">Sí</span>' : '<span class="no">No: ' + esc(x.r.reasons.join(' · ')) + '</span>'; }],
         ['Solicitar', function (x) { return ui.applyBtn(x.p); }, function (x) { return x.p.applyUrl || 'Web no verificada'; }]
