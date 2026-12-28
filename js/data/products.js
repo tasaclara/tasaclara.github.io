@@ -82,7 +82,7 @@
       fees.push('Revisa el tarifario oficial para emisión, reposición y seguros.');
       push({ id: 'card-' + c.entity + '-' + i, cat: 'tarjetas-credito', entity: c.entity, name: c.name, card: true, kind: c.kind, kindLabel: KIND[c.kind],
         network: c.network, rate: { BOB: c.rate }, maint: c.maint, minIncome: c.minIncome, limitMin: c.limitMin, limitMax: c.limitMax,
-        rateKind: 'tasa anual', benefits: c.notes, fees: fees.join(' '), updated: c.checked, sourceUrl: c.url, applyUrl: c.url, sourceLabel: c.source,
+        rateKind: 'tasa anual', benefits: c.notes, warnings: c.warnings, fees: fees.join(' '), updated: c.checked, sourceUrl: c.url, applyUrl: c.url, sourceLabel: c.source,
         conditions: 'Tarjeta de ' + KIND[c.kind].toLowerCase() + (c.network ? ' ' + c.network : '') + '. Datos publicados en ' + (c.source === 'Web oficial' ? 'la web oficial' : 'el ' + c.source.toLowerCase()) + ' de la entidad, revisados el ' + c.checked + '. Lo que no aparece es porque la entidad no lo publica allí.' });
     });
     /* Crédito preferencial para autos eléctricos e híbridos (js/data/programs.js) */

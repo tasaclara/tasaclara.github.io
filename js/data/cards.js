@@ -19,11 +19,23 @@
   var UNION = 'https://www.bancounion.com.bo/Personas/TarjetaDeCredito';
   var TB = 'Tarifario oficial (vigente desde 08/05/2026)';
 
+  /* Notas que son avisos y no ventajas: al comparar salen en "En contra" */
+  var WARN = [
+    'LifeMiles termina el 31/12/2026; desde el 23/12/2026 acumula puntos BMSC',
+    'LifeMiles termina el 31/12/2026',
+    'Figura en el menú Personas de su web; condiciones en el tarifario',
+    'Reposición por robo o extravío: Bs. 50 en kioscos',
+    'Mantenimiento de Bs. 25 a Bs. 50 según tu límite',
+    'Tarjeta metálica: emisión Bs. 2.440 cada 36 meses',
+    'Reposición Bs. 50',
+    'Retiro máximo en cajero: Bs. 4.550'
+  ];
+
   function c(entity, name, kind, o) {
     o = o || {};
     return { entity: entity, name: name, kind: kind, network: o.network || null, rate: o.rate == null ? null : o.rate,
       maint: o.maint == null ? null : o.maint, minIncome: o.minIncome || null, limitMin: o.limitMin || null, limitMax: o.limitMax || null,
-      notes: o.notes || [], url: o.url, source: o.source || 'Web oficial', checked: CHECKED };
+      notes: o.notes || [], warnings: (o.notes || []).filter(function (t) { return WARN.indexOf(t) > -1; }), url: o.url, source: o.source || 'Web oficial', checked: CHECKED };
   }
 
   var cards = [
