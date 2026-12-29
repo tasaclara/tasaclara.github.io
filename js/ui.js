@@ -103,7 +103,11 @@
         (compact ? '<a class="link" href="#edu-' + catId + '">Ver todo sobre ' + esc(c.name) + ' →</a>' : '') + '</section>';
     },
 
+    /* Logo oficial de la entidad (solo identifica) o, si no hay, sus iniciales. El nombre siempre va escrito al lado. */
     entityBadge: function (ent) {
+      if (ent.logo) {
+        return '<span class="badge logo-ent"' + (ent.logoBg ? ' style="--c:' + esc(ent.logoBg) + '"' : '') + ' aria-hidden="true"><img src="img/entidades/' + esc(ent.logo) + '" alt="" loading="lazy" decoding="async"></span>';
+      }
       var m = ent.name.match(/\(([A-ZÁÉÍÓÚÑ]{2,4})\)/);
       var base = ent.name.replace(/\(.*\)/, '').replace(/^(Banco PYME|Banco|Seguros|Aseguradora|Cooperativa|IFD|EFV|Gestora Pública de la)\s+/i, '').replace(/\b(de|la|del|los)\b/gi, '').trim();
       var words = base.split(/\s+/).filter(Boolean);
