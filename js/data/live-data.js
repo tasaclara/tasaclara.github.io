@@ -4,26 +4,26 @@
  * pas = [Caja de ahorro, DPF 30, 60, 90, 180, 360, 720, 1080, Mayor] (días). 0 = sin operaciones esa semana. */
 (function (root) {
   var live = {
-  "generatedAt": "2026-12-28T15:40:49-04:00",
+  "generatedAt": "2026-12-29T07:39:08-04:00",
   "status": {
-    "checkedAt": "2026-12-28T15:40:49-04:00",
+    "checkedAt": "2026-12-29T07:39:08-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-28T15:40:49-04:00",
+        "checkedAt": "2026-12-29T07:39:08-04:00",
         "status": "ok",
         "updatedAt": "2026-12-22T15:40:56-04:00",
-        "lastSuccessAt": "2026-12-28T15:40:49-04:00"
+        "lastSuccessAt": "2026-12-29T07:39:08-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-28T15:40:49-04:00",
+        "checkedAt": "2026-12-29T07:39:08-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-28T15:40:49-04:00",
-        "updatedAt": "2026-12-25T07:31:42-04:00"
+        "lastSuccessAt": "2026-12-29T07:39:08-04:00",
+        "updatedAt": "2026-12-29T07:39:08-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-28T15:40:49-04:00",
+        "checkedAt": "2026-12-29T07:39:08-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-28T15:40:49-04:00",
+        "lastSuccessAt": "2026-12-29T07:39:08-04:00",
         "updatedAt": "2026-12-19T07:23:48-04:00",
         "failedEntities": [
           "bnb",
@@ -33,7 +33,6 @@
           "prodem",
           "alianza",
           "bisaseguros",
-          "lbc",
           "credinform",
           "fortalezaseg",
           "illimani",
@@ -2834,10 +2833,10 @@
     }
   },
   "exchangeRate": {
-    "value": 11.68,
-    "vigencia": "del viernes 25 de diciembre de 2026 al lunes 28 de diciembre de 2026",
-    "validFrom": "2026-12-25",
-    "fetchedAt": "2026-12-25T07:31:43-04:00",
+    "value": 11.69,
+    "vigencia": "martes 29 de diciembre de 2026",
+    "validFrom": "2026-12-29",
+    "fetchedAt": "2026-12-29T07:39:10-04:00",
     "source": "Banco Central de Bolivia - Tipo de cambio oficial (TCO)",
     "url": "https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php"
   },
