@@ -4,31 +4,30 @@
  * pas = [Caja de ahorro, DPF 30, 60, 90, 180, 360, 720, 1080, Mayor] (días). 0 = sin operaciones esa semana. */
 (function (root) {
   var live = {
-  "generatedAt": "2026-12-29T15:41:58-04:00",
+  "generatedAt": "2026-12-30T07:34:23-04:00",
   "status": {
-    "checkedAt": "2026-12-29T15:41:58-04:00",
+    "checkedAt": "2026-12-30T07:34:23-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-29T15:41:58-04:00",
+        "checkedAt": "2026-12-30T07:34:23-04:00",
         "status": "ok",
         "updatedAt": "2026-12-22T15:40:56-04:00",
-        "lastSuccessAt": "2026-12-29T15:41:58-04:00"
+        "lastSuccessAt": "2026-12-30T07:34:23-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-29T15:41:58-04:00",
+        "checkedAt": "2026-12-30T07:34:23-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-29T15:41:58-04:00",
-        "updatedAt": "2026-12-29T07:39:08-04:00"
+        "lastSuccessAt": "2026-12-30T07:34:23-04:00",
+        "updatedAt": "2026-12-30T07:34:23-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-29T15:41:58-04:00",
+        "checkedAt": "2026-12-30T07:34:23-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-29T15:41:58-04:00",
-        "updatedAt": "2026-12-19T07:23:48-04:00",
+        "lastSuccessAt": "2026-12-30T07:34:23-04:00",
+        "updatedAt": "2026-12-30T07:34:23-04:00",
         "failedEntities": [
           "bnb",
           "bmsc",
-          "fie",
           "prodem",
           "alianza",
           "bisaseguros",
@@ -41,7 +40,7 @@
         ]
       }
     },
-    "newChanges": 0
+    "newChanges": 1
   },
   "rates": {
     "source": "Banco Central de Bolivia - Información sobre el interés (tasas activas y pasivas efectivas)",
@@ -2832,10 +2831,10 @@
     }
   },
   "exchangeRate": {
-    "value": 11.69,
-    "vigencia": "martes 29 de diciembre de 2026",
-    "validFrom": "2026-12-29",
-    "fetchedAt": "2026-12-29T07:39:10-04:00",
+    "value": 11.8,
+    "vigencia": "miércoles 30 de diciembre de 2026",
+    "validFrom": "2026-12-30",
+    "fetchedAt": "2026-12-30T07:34:26-04:00",
     "source": "Banco Central de Bolivia - Tipo de cambio oficial (TCO)",
     "url": "https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php"
   },
@@ -4131,6 +4130,16 @@
       "isNew": false
     },
     {
+      "id": "ad70c65628",
+      "entity": "fie",
+      "cat": "cuentas-ahorro",
+      "name": "Ahorro",
+      "url": "https://www.bancofie.com.bo/productos/ahorro",
+      "firstSeen": "2026-12-30",
+      "baseline": false,
+      "isNew": true
+    },
+    {
       "id": "33bdec00fc",
       "entity": "fortaleza",
       "cat": "cuentas-ahorro",
@@ -4472,6 +4481,16 @@
     }
   ],
   "changes": [
+    {
+      "id": "p-ad70c65628",
+      "type": "nuevo-producto",
+      "entity": "fie",
+      "cat": "cuentas-ahorro",
+      "date": "2026-12-30",
+      "url": "https://www.bancofie.com.bo/productos/ahorro",
+      "title": "Nuevo producto en Banco FIE: Ahorro",
+      "text": "Detectado en su web oficial. Puedes solicitarlo desde TasaClara."
+    },
     {
       "id": "r-ec30466c68",
       "type": "tasa",
