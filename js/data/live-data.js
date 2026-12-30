@@ -4,26 +4,26 @@
  * pas = [Caja de ahorro, DPF 30, 60, 90, 180, 360, 720, 1080, Mayor] (días). 0 = sin operaciones esa semana. */
 (function (root) {
   var live = {
-  "generatedAt": "2026-12-30T07:34:23-04:00",
+  "generatedAt": "2026-12-30T15:42:19-04:00",
   "status": {
-    "checkedAt": "2026-12-30T07:34:23-04:00",
+    "checkedAt": "2026-12-30T15:42:19-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-30T07:34:23-04:00",
+        "checkedAt": "2026-12-30T15:42:19-04:00",
         "status": "ok",
         "updatedAt": "2026-12-22T15:40:56-04:00",
-        "lastSuccessAt": "2026-12-30T07:34:23-04:00"
+        "lastSuccessAt": "2026-12-30T15:42:19-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-30T07:34:23-04:00",
+        "checkedAt": "2026-12-30T15:42:19-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-30T07:34:23-04:00",
+        "lastSuccessAt": "2026-12-30T15:42:19-04:00",
         "updatedAt": "2026-12-30T07:34:23-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-30T07:34:23-04:00",
+        "checkedAt": "2026-12-30T15:42:19-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-30T07:34:23-04:00",
+        "lastSuccessAt": "2026-12-30T15:42:19-04:00",
         "updatedAt": "2026-12-30T07:34:23-04:00",
         "failedEntities": [
           "bnb",
@@ -40,7 +40,7 @@
         ]
       }
     },
-    "newChanges": 1
+    "newChanges": 0
   },
   "rates": {
     "source": "Banco Central de Bolivia - Información sobre el interés (tasas activas y pasivas efectivas)",
