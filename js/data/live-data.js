@@ -4,30 +4,31 @@
  * pas = [Caja de ahorro, DPF 30, 60, 90, 180, 360, 720, 1080, Mayor] (días). 0 = sin operaciones esa semana. */
 (function (root) {
   var live = {
-  "generatedAt": "2026-12-30T15:42:19-04:00",
+  "generatedAt": "2026-12-31T07:38:53-04:00",
   "status": {
-    "checkedAt": "2026-12-30T15:42:19-04:00",
+    "checkedAt": "2026-12-31T07:38:53-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-30T15:42:19-04:00",
+        "checkedAt": "2026-12-31T07:38:53-04:00",
         "status": "ok",
         "updatedAt": "2026-12-22T15:40:56-04:00",
-        "lastSuccessAt": "2026-12-30T15:42:19-04:00"
+        "lastSuccessAt": "2026-12-31T07:38:53-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-30T15:42:19-04:00",
+        "checkedAt": "2026-12-31T07:38:53-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-30T15:42:19-04:00",
-        "updatedAt": "2026-12-30T07:34:23-04:00"
+        "lastSuccessAt": "2026-12-31T07:38:53-04:00",
+        "updatedAt": "2026-12-31T07:38:53-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-30T15:42:19-04:00",
+        "checkedAt": "2026-12-31T07:38:53-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-30T15:42:19-04:00",
+        "lastSuccessAt": "2026-12-31T07:38:53-04:00",
         "updatedAt": "2026-12-30T07:34:23-04:00",
         "failedEntities": [
           "bnb",
           "bmsc",
+          "union",
           "prodem",
           "alianza",
           "bisaseguros",
@@ -2831,10 +2832,10 @@
     }
   },
   "exchangeRate": {
-    "value": 11.8,
-    "vigencia": "miércoles 30 de diciembre de 2026",
-    "validFrom": "2026-12-30",
-    "fetchedAt": "2026-12-30T07:34:26-04:00",
+    "value": 11.86,
+    "vigencia": "jueves 31 de diciembre de 2026",
+    "validFrom": "2026-12-31",
+    "fetchedAt": "2026-12-31T07:38:54-04:00",
     "source": "Banco Central de Bolivia - Tipo de cambio oficial (TCO)",
     "url": "https://www.bcb.gob.bo/bcb_tco_publico_ultima_cotizacion.php"
   },
