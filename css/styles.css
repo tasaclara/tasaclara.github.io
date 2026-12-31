@@ -405,3 +405,5 @@ html:not([lang="es-BO"]) .nav a{font-size:14px;padding:9px 9px}
 .data-status{margin-top:.4em}
 .data-status.aviso,.data-status.viejo{color:var(--warn);font-weight:600}
 .data-status.viejo::before,.data-status.aviso::before{content:"⚠ "}
+/* En el pie el fondo siempre es petróleo: colores claros en ambos temas */
+.foot .data-status{color:#a8f0cc}.foot .data-status.aviso,.foot .data-status.viejo{color:#ffd699}
