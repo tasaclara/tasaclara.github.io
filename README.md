@@ -18,7 +18,7 @@ WebApp responsive para comparar préstamos, tarjetas, DPF, cuentas de ahorro, cr
 | **Cuadro numérico** para montos, ingreso, edad o días (sin slider), con botones − / +, flechas del teclado, montos rápidos y validación de mínimo y máximo | `TC.ui.numField` / `TC.ui.bindNum` en `js/ui.js` |
 | Registro por correo con **dos casillas obligatorias y separadas** (Política de Privacidad y Política de Uso, cada una con enlace) | `js/account.js` |
 | Alertas automáticas: categorías seguidas, frecuencia, detección de cambios de tasa y vista previa de correos | `TC.alerts` en `js/account.js`, vista en `js/views/pages.js` |
-| El correo **solo se pide al ingresar** (una vez) o desde "Alertas"; nunca en búsquedas, filtros, comparaciones ni descargas | `js/app.js` |
+| El correo **no se pide en la primera visita**: solo una vez, a quien vuelve al menos un día después, o desde "Alertas"; nunca en búsquedas, filtros, comparaciones ni descargas | `js/app.js` |
 | Comparación lado a lado de 2 a 4 productos, con el mejor valor resaltado | `js/views/compare.js` |
 | **Descargar PDF** en cada búsqueda y en cada comparación (fecha y hora, filtros, monto, tabla y nota de educación financiera) | `js/pdf.js` (jsPDF + AutoTable incluidos en `vendor/`) |
 | Recuadro de **Educación Financiera** que cambia según el producto: explicación, cuándo conviene y glosario en palabras simples | `js/data/education.js`, `TC.ui.eduBox` |

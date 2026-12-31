@@ -15,7 +15,8 @@
       outbox: [],            // correos simulados que se "enviarían"
       rateOverrides: {},     // tasas modificadas por la simulación de alertas
       snapshot: {},          // última tasa vista por producto (para detectar cambios)
-      authPromptSeen: false
+      authPromptSeen: false,
+      firstVisitAt: null     // primera vez que se abrió la web en este dispositivo
     };
   };
   function load() {

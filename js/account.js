@@ -1,5 +1,5 @@
 /* Cuenta por correo, políticas (privacidad y uso) y motor de alertas.
- * El correo se pide SOLO al ingresar o desde "Alertas / Mi cuenta":
+ * El correo se pide SOLO una vez, desde el día siguiente a la primera visita, o desde "Alertas / Mi cuenta":
  * nunca en búsquedas, filtros, comparaciones ni descargas. */
 (function (TC) {
   var u = TC.u, esc = u.esc, ui = TC.ui, S = TC.store;
@@ -97,14 +97,17 @@
     liveChanges: function () {
       var ch = (TC.data.live && TC.data.live.changes) || [], found = [];
       S.update(function (st) {
+        /* Primera visita: lo ya publicado queda en la lista como leído, sin aviso ni contador */
+        var firstVisit = !st.seenChanges;
         st.seenChanges = st.seenChanges || [];
         ch.forEach(function (c) {
           if (st.seenChanges.indexOf(c.id) > -1) return;
           st.seenChanges.push(c.id);
           if (st.interests.length && st.interests.indexOf(c.cat) < 0) return;
-          found.push({ id: u.uid(), at: c.date || new Date().toISOString(), cat: c.cat, read: false, title: c.title, text: c.text });
+          found.push({ id: u.uid(), at: c.date || new Date().toISOString(), cat: c.cat, read: firstVisit, title: c.title, text: c.text });
         });
         st.notifications = found.concat(st.notifications).slice(0, 40);
+        if (firstVisit) found = [];
       });
       if (found.length) TC.alerts.email(found.length + ' novedad(es) en las webs oficiales', found.map(function (f) { return '• ' + f.title + ' — ' + f.text; }).join('\n'));
       return found.length;

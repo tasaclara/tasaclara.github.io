@@ -1,5 +1,5 @@
 /* Arranque: enrutador por hash, cabecera, barra de comparación y
- * aviso de registro solo al ingresar por primera vez. */
+ * aviso de registro una sola vez, nunca en la primera visita. */
 (function (TC) {
   var ui = TC.ui, S = TC.store;
   var main = ui.$('#main'), lastRoute = null;
@@ -68,8 +68,10 @@
     route();
     TC.api.products().then(function () { TC.compare.tray(); });
     TC.alerts.check().then(function (n) { if (n) { header(); ui.toast(n + ' novedad(es) en tus alertas', { label: 'Ver', fn: function () { location.hash = 'alertas'; } }); } });
-    /* Pedimos el correo UNA sola vez al ingresar; nunca durante búsquedas o comparaciones */
-    if (!S.get().user && !S.get().authPromptSeen) setTimeout(function () { if (!ui.$('.modal-wrap')) TC.account.open({ cat: currentCat() }); }, 900);
+    /* Pedimos el correo UNA sola vez, a quien vuelve al menos un día después de su primera visita */
+    if (!S.get().firstVisitAt) S.set({ firstVisitAt: new Date().toISOString() });
+    var returning = Date.now() - new Date(S.get().firstVisitAt).getTime() >= 864e5;
+    if (returning && !S.get().user && !S.get().authPromptSeen) setTimeout(function () { if (!ui.$('.modal-wrap')) TC.account.open({ cat: currentCat() }); }, 900);
   }).catch(function () {
     main.innerHTML = '<div class="wrap band"><h1>No pudimos cargar los datos</h1><p>Revisa la URL de la API en js/config.js.</p></div>';
   });
