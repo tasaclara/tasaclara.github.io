@@ -4,26 +4,26 @@
  * pas = [Caja de ahorro, DPF 30, 60, 90, 180, 360, 720, 1080, Mayor] (días). 0 = sin operaciones esa semana. */
 (function (root) {
   var live = {
-  "generatedAt": "2026-12-31T07:38:53-04:00",
+  "generatedAt": "2026-12-31T15:37:01-04:00",
   "status": {
-    "checkedAt": "2026-12-31T07:38:53-04:00",
+    "checkedAt": "2026-12-31T15:37:01-04:00",
     "sources": {
       "rates": {
-        "checkedAt": "2026-12-31T07:38:53-04:00",
+        "checkedAt": "2026-12-31T15:37:01-04:00",
         "status": "ok",
         "updatedAt": "2026-12-22T15:40:56-04:00",
-        "lastSuccessAt": "2026-12-31T07:38:53-04:00"
+        "lastSuccessAt": "2026-12-31T15:37:01-04:00"
       },
       "exchange": {
-        "checkedAt": "2026-12-31T07:38:53-04:00",
+        "checkedAt": "2026-12-31T15:37:01-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-31T07:38:53-04:00",
+        "lastSuccessAt": "2026-12-31T15:37:01-04:00",
         "updatedAt": "2026-12-31T07:38:53-04:00"
       },
       "catalog": {
-        "checkedAt": "2026-12-31T07:38:53-04:00",
+        "checkedAt": "2026-12-31T15:37:01-04:00",
         "status": "ok",
-        "lastSuccessAt": "2026-12-31T07:38:53-04:00",
+        "lastSuccessAt": "2026-12-31T15:37:01-04:00",
         "updatedAt": "2026-12-30T07:34:23-04:00",
         "failedEntities": [
           "bnb",
@@ -4421,31 +4421,11 @@
       "isNew": false
     },
     {
-      "id": "7b5da8fea9",
-      "entity": "nacional",
-      "cat": "seguros-vehiculares",
-      "name": "Automotor",
-      "url": "https://tracksiniestro.nacionalseguros.com.bo/index.php?task=new",
-      "firstSeen": "2026-12-16",
-      "baseline": true,
-      "isNew": false
-    },
-    {
       "id": "686216a106",
       "entity": "nacional",
       "cat": "seguros-salud",
       "name": "Salud",
       "url": "https://www.nacionalseguros.com.bo/cdn-cgi/l/email-protection",
-      "firstSeen": "2026-12-16",
-      "baseline": true,
-      "isNew": false
-    },
-    {
-      "id": "fdcb6e90a1",
-      "entity": "nacional",
-      "cat": "seguros-salud",
-      "name": "Formulario de Salud",
-      "url": "https://formulariosalud.nacionalseguros.com.bo/master_form",
       "firstSeen": "2026-12-16",
       "baseline": true,
       "isNew": false
