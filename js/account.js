@@ -8,8 +8,8 @@
   var INTRO = '<p class="muted">' + esc(TC.config.appName) + ' es un repositorio gratuito de información financiera boliviana, disponible libremente en internet. Vigente desde el 16/12/2026.</p>';
   var PRIVACY = '<h2>Política de Privacidad</h2>' + INTRO +
     '<h4>1. Sin registro obligatorio</h4><p>Puedes buscar, comparar y descargar reportes sin dar ningún dato. No pedimos cédula, ingresos reales, cuentas bancarias ni contraseñas.</p>' +
-    '<h4>2. Lo que se guarda en tu navegador</h4><p>Tus categorías seguidas, búsquedas, comparaciones, idioma y, si lo escribes, tu correo. Quedan solo en tu dispositivo y puedes borrarlos desde "Alertas → Eliminar mi cuenta y datos".</p>' +
-    '<h4>3. Alertas por correo</h4><p>Solo si te suscribes: guardamos tu correo y las categorías que elijas en nuestro servicio de envío de correos (MailerLite), para avisarte de cambios de tasas o productos nuevos. No los vendemos ni los cedemos a entidades financieras. Puedes darte de baja con el enlace de cada correo.</p>' +
+    '<h4>2. Lo que se guarda en tu navegador</h4><p>Tus categorías seguidas, búsquedas, comparaciones, idioma y, si lo escribes, tu correo. Quedan solo en tu dispositivo y puedes borrarlos desde "Alertas → Borrar mis datos de este dispositivo" o desde la configuración de tu navegador.</p>' +
+    '<h4>3. Alertas por correo</h4><p>Solo si te suscribes: guardamos tu correo y las categorías que elijas en nuestro servicio de envío de correos (MailerLite), para avisarte de cambios de tasas o productos nuevos. No los vendemos ni los cedemos a entidades financieras. Puedes darte de baja con el enlace de cada correo o escribiéndonos. Borrar los datos de tu dispositivo no te da de baja.</p>' +
     '<h4>4. Datos técnicos</h4><p>El sitio se aloja en GitHub Pages y usa Google Fonts, que pueden registrar datos de conexión como tu IP. No usamos cookies publicitarias ni seguimiento.</p>' +
     '<h4>5. Tus derechos</h4><p>Puedes pedir acceder, corregir o eliminar tus datos escribiendo a ' + MAIL + '. Respetamos los artículos 21 y 130 de la Constitución Política del Estado.</p>' + FULL;
   var TERMS = '<h2>Política de Uso</h2>' + INTRO +
@@ -162,10 +162,11 @@
       });
       if (on) TC.alerts.snapshotAll();
       var st = S.get();
-      if (st.user && TC.api.emailReady()) TC.api.subscribe({ email: st.user.email, interests: st.interests, frequency: st.user.frequency, acceptedPrivacy: true, acceptedTerms: true, acceptedAt: st.user.acceptedAt });
+      // Solo al seguir: dejar de seguir no da de baja y volver a enviar el correo lo inscribiría de nuevo
+      if (on && st.user && TC.api.emailReady()) TC.api.subscribe({ email: st.user.email, interests: st.interests, frequency: st.user.frequency, acceptedPrivacy: true, acceptedTerms: true, acceptedAt: st.user.acceptedAt });
       return on;
     }
   };
 
-  TC.account = { open: authModal, policy: policy };
+  TC.account = { open: authModal, policy: policy, mail: MAIL };
 })(window.TC);

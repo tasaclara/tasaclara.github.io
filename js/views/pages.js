@@ -69,6 +69,13 @@
     });
   }
 
+  /* La web no puede dar de baja en MailerLite: se pide por correo, con el mensaje ya escrito */
+  function mailLink(email) {
+    var to = TC.account.mail;
+    return '<a class="link" href="mailto:' + to + '?subject=' + encodeURIComponent('Eliminar mi correo de TasaClara') +
+      '&amp;body=' + encodeURIComponent('Por favor, eliminen este correo de la lista de alertas: ' + email) + '">' + to + '</a>';
+  }
+
   TC.views.alerts = function (main) {
     document.title = 'Alertas · ' + TC.config.appName;
     var s = S.get(), user = s.user;
@@ -76,10 +83,9 @@
     var acc = user ?
       '<div class="panel"><h2>Mi cuenta</h2><p><b>' + esc(user.email) + '</b></p>' +
         '<p class="muted">Aceptaste la Política de Privacidad y la Política de Uso el ' + esc(u.dateTime(user.acceptedAt)) + '.</p>' +
-        '<label class="switch"><input type="checkbox" id="al-on"' + (user.alerts ? ' checked' : '') + '><span>Recibir alertas por correo</span></label>' +
-        '<div class="field"><label for="al-freq">Frecuencia</label><select id="al-freq">' + [['inmediata', 'Apenas cambie una tasa'], ['semanal', 'Resumen semanal'], ['mensual', 'Resumen mensual']]
-          .map(function (o) { return '<option value="' + o[0] + '"' + (user.frequency === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
-        '<div class="row-btns"><button class="btn soft" id="al-out">Cerrar sesión</button><button class="link danger" id="al-del">Eliminar mi cuenta y datos</button></div></div>'
+        '<h3>Dejar de recibir correos</h3><p>Abre cualquier correo de TasaClara y toca “Unsubscribe” (darse de baja), al final del mensaje. Dejar de seguir una categoría aquí cambia lo que ves en esta web, pero no detiene los correos.</p>' +
+        '<h3>Borrar tu correo de nuestra lista</h3><p>Escríbenos a ' + mailLink(user.email) + ' desde ese mismo correo y lo eliminamos.</p>' +
+        '<div class="row-btns"><button class="btn soft" id="al-out">Cerrar sesión</button><button class="link danger" id="al-del">Borrar mis datos de este dispositivo</button></div></div>'
       : '<div class="panel invite">' + ui.icon('bell', 'big') + '<h2>Activa alertas automáticas</h2><p>Crea tu cuenta con tu correo y te avisaremos cuando cambien las tasas de las categorías que sigues.</p><button class="btn cta" id="al-create">Crear cuenta</button></div>';
 
     main.innerHTML = '<section class="band"><div class="wrap"><h1>Alertas y mi actividad</h1>' +
@@ -101,13 +107,11 @@
 
     var re = function () { TC.views.alerts(main); };
     if (ui.$('#al-create')) ui.$('#al-create').onclick = function () { TC.account.open(); };
-    if (ui.$('#al-on')) ui.$('#al-on').onchange = function () { var v = this.checked; S.update(function (st) { st.user.alerts = v; st.users[st.user.email] = st.user; }); ui.toast(v ? 'Alertas activadas' : 'Alertas desactivadas'); };
-    if (ui.$('#al-freq')) ui.$('#al-freq').onchange = function () { var v = this.value; S.update(function (st) { st.user.frequency = v; st.users[st.user.email] = st.user; }); ui.toast('Frecuencia guardada'); };
     if (ui.$('#al-out')) ui.$('#al-out').onclick = function () { S.set({ user: null }); ui.toast('Sesión cerrada'); re(); };
     if (ui.$('#al-del')) ui.$('#al-del').onclick = function () {
-      var md = ui.modal('<h2>¿Eliminar tu cuenta?</h2><p>Se borrarán tu correo, categorías seguidas, alertas e historial de este dispositivo.</p><div class="row-btns"><button class="btn soft" id="d-no">Cancelar</button><button class="btn cta" id="d-yes">Eliminar</button></div>', { label: 'Eliminar cuenta' });
+      var md = ui.modal('<h2>¿Borrar tus datos de este dispositivo?</h2><p>Se borrarán de este navegador tu correo, categorías seguidas, novedades, búsquedas e historial.</p><p><b>Esto no detiene los correos.</b> Para eso toca “Unsubscribe” (darse de baja) al final de cualquier correo, o escríbenos a ' + mailLink(S.get().user.email) + '.</p><div class="row-btns"><button class="btn soft" id="d-no">Cancelar</button><button class="btn cta" id="d-yes">Borrar</button></div>', { label: 'Borrar mis datos de este dispositivo' });
       ui.$('#d-no', md.el).onclick = md.close;
-      ui.$('#d-yes', md.el).onclick = function () { var e = S.get().user.email; TC.api.unsubscribe(e); S.reset(); S.set({ authPromptSeen: true }); md.close(); ui.toast('Cuenta y datos eliminados'); re(); };
+      ui.$('#d-yes', md.el).onclick = function () { var e = S.get().user.email; TC.api.unsubscribe(e); S.reset(); S.set({ authPromptSeen: true }); md.close(); ui.toast('Datos borrados de este dispositivo'); re(); };
     };
     ui.$$('[data-fol]', main).forEach(function (b) { b.onclick = function () { TC.alerts.follow(b.dataset.fol); re(); }; });
     if (ui.$('#al-sim')) ui.$('#al-sim').onclick = function () {

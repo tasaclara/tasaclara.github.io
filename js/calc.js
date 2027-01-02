@@ -16,11 +16,16 @@
     return { i: i, cuota: cuota, cuotaTotal: cuota + firstDesg, intereses: intTot, desgravamen: desgTot, total: cuota * n + desgTot };
   }
 
+  /* Interés ganado en `days` días con una tasa EFECTIVA anual (base 360), como las que publica
+   * el BCB en sus tasas pasivas. A 360 días coincide con monto x tasa. */
+  function effectiveGain(A, annualPct, days) { return A * (Math.pow(1 + annualPct / 100, days / 360) - 1); }
+
   function rateFor(p, cur) { return p.rate ? p.rate[cur] : null; }
 
   /* Devuelve { eligible, reasons[], rate, primary, metrics[] } */
   TC.calc = {
     loanSchedule: loanSchedule,
+    effectiveGain: effectiveGain,
     compute: function (cat, p, q) {
       var cur = q.currency || 'BOB', reasons = [], metrics = [], primary = null, rate = null;
       var A = q.amount;
@@ -101,7 +106,7 @@
             reasons.push('Sin operaciones a ' + u.termLabel(q.term, 'dias') + ' esta semana' + (avail.length ? ' (sí a: ' + avail.join(', ') + ')' : ''));
             rate = null; break;
           }
-          var gain = A * rate / 100 * q.term / 360;
+          var gain = effectiveGain(A, rate, q.term);
           primary = m('gain', 'Ganancia estimada', gain, u.money(gain, cur), 'high');
           metrics.push(m('rate', 'Tasa anual (' + u.termLabel(q.term, 'dias') + ')', rate, u.pct(rate), 'high'), primary,
             m('total', 'Total al vencimiento', A + gain, u.money(A + gain, cur, 0), 'high'));
@@ -110,7 +115,7 @@
         case 'savings': {
           rate = rateFor(p, cur);
           if (rate == null) break;
-          var it = A * (Math.pow(1 + rate / 100 / 12, 12) - 1);
+          var it = effectiveGain(A, rate, 360); // 12 meses con tasa efectiva anual
           primary = m('int', 'Intereses estimados 12 meses', it, u.money(it, cur), 'high');
           metrics.push(m('rate', 'Tasa efectiva prom.', rate, u.pct(rate), 'high'), primary,
             m('total', 'Saldo al año', A + it, u.money(A + it, cur, 0), 'high'));
