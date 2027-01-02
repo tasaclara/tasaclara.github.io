@@ -17,7 +17,7 @@ WebApp responsive para comparar préstamos, tarjetas, DPF, cuentas de ahorro, cr
 | Atributos comparables (entidad, moneda, monto min/max, plazo, tasa, comisiones, requisitos, beneficios, condiciones) | `js/data/products.js` |
 | **Cuadro numérico** para montos, ingreso, edad o días (sin slider), con botones − / +, flechas del teclado, montos rápidos y validación de mínimo y máximo | `TC.ui.numField` / `TC.ui.bindNum` en `js/ui.js` |
 | Registro por correo con **dos casillas obligatorias y separadas** (Política de Privacidad y Política de Uso, cada una con enlace) | `js/account.js` |
-| Alertas automáticas: categorías seguidas, frecuencia, detección de cambios de tasa y vista previa de correos | `TC.alerts` en `js/account.js`, vista en `js/views/pages.js` |
+| Alertas automáticas: categorías seguidas, detección de cambios de tasa y vista previa de correos | `TC.alerts` en `js/account.js`, vista en `js/views/pages.js` |
 | El correo **no se pide en la primera visita**: solo una vez, a quien vuelve al menos un día después, o desde "Alertas"; nunca en búsquedas, filtros, comparaciones ni descargas | `js/app.js` |
 | Comparación lado a lado de 2 a 4 productos, con el mejor valor resaltado | `js/views/compare.js` |
 | **Descargar PDF** en cada búsqueda y en cada comparación (fecha y hora, filtros, monto, tabla y nota de educación financiera) | `js/pdf.js` (jsPDF + AutoTable incluidos en `vendor/`) |
@@ -113,7 +113,7 @@ node scripts/update-data.js --no-crawl # solo tasas y dólar
 ## 6. Notas de cálculo
 
 - Créditos: cuota fija (sistema francés) con la tasa efectiva anual convertida a mensual.
-- DPF: interés simple, base 360 días, antes de impuestos.
+- DPF: las tasas del BCB son efectivas anuales, así que la ganancia es `monto × ((1 + tasa)^(días/360) − 1)`, antes de impuestos. Ahorro a 12 meses: `monto × tasa`. Se comprueba con `node scripts/probar-calculos.js`.
 - Cuentas de ahorro: capitalización mensual durante 12 meses menos mantenimiento.
 - Tasas usadas: efectivas promedio ponderadas del BCB. La cuota no incluye seguros ni otros cargos que sume cada entidad.
 

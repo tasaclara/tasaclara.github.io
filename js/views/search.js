@@ -192,7 +192,7 @@
       var n = ['Cálculos estimados con las tasas referenciales mostradas; la entidad define las condiciones finales.'];
       n.push('Fuente de tasas: ' + L.rates.source + ', ' + L.rates.week + '. Son tasas efectivas promedio ponderadas por monto de lo que cada entidad operó esa semana.');
       if (cat.calc === 'loan') n.push('Cuota calculada con sistema francés (cuota fija) usando la tasa promedio; no incluye seguros ni otros cargos que la entidad pueda sumar.');
-      if (cat.calc === 'deposit') n.push('Ganancia antes de impuestos (RC-IVA si corresponde), base 360 días.');
+      if (cat.calc === 'deposit') n.push('Ganancia antes de impuestos (RC-IVA si corresponde), calculada con la tasa efectiva anual y base 360 días. Si cobras los intereses cada mes, el monto puede ser distinto.');
       if (cat.calc === 'info') n.push('No existe una publicación oficial de precios por entidad para esta categoría: compara condiciones en la web oficial de cada una.');
       if (q.currency === 'USD') n.push('Tipo de cambio oficial BCB: Bs. ' + String(TC.config.exchangeRate).replace('.', ',') + ' por USD (' + L.exchangeRate.vigencia + ').');
       return n;
@@ -216,7 +216,7 @@
       ui.$('#pdf').onclick = downloadPdf;
       ui.$('#follow').onclick = function () {
         var on = TC.alerts.follow(cat.id);
-        ui.toast(on ? (S.get().user ? 'Te avisaremos por correo de cambios en ' + cat.name : 'Siguiendo ' + cat.name + '. Crea tu cuenta en Alertas para recibir correos.') : 'Dejaste de seguir ' + cat.name);
+        ui.toast(on ? (S.get().user ? 'Te avisaremos por correo de cambios en ' + cat.name : 'Siguiendo ' + cat.name + '. Crea tu cuenta en Alertas para recibir correos.') : 'Dejaste de seguir ' + cat.name + ' en esta web.' + (S.get().user && TC.api.emailReady() ? ' Para dejar de recibir correos, usa el enlace de baja de cualquiera de ellos.' : ''));
         renderResults();
       };
       ui.$$('[data-cmp]', box).forEach(function (c) { c.onchange = function () { TC.compare.toggle(cat.id, c.dataset.cmp, c); }; });

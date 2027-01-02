@@ -25,5 +25,7 @@ jobs:
         run: node scripts/validate-data.js
       - name: Orden de los resultados
         run: node scripts/probar-orden.js
+      - name: Cálculo de ganancias y cuotas
+        run: node scripts/probar-calculos.js
       - name: Prueba de seguridad del servidor local
         run: bash .github/scripts/prueba-servidor.sh
