@@ -216,7 +216,7 @@
       ui.$('#pdf').onclick = downloadPdf;
       ui.$('#follow').onclick = function () {
         var on = TC.alerts.follow(cat.id);
-        ui.toast(on ? (S.get().user ? 'Te avisaremos por correo de cambios en ' + cat.name : 'Siguiendo ' + cat.name + '. Crea tu cuenta en Alertas para recibir correos.') : 'Dejaste de seguir ' + cat.name + ' en esta web.' + (S.get().user && TC.api.emailReady() ? ' Para dejar de recibir correos, usa el enlace de baja de cualquiera de ellos.' : ''));
+        ui.toast(on ? (S.get().user ? 'Te avisaremos por correo de cambios en ' + cat.name : 'Siguiendo ' + cat.name + '. Crea tu cuenta en Alertas para recibir correos.') : 'Dejaste de seguir ' + cat.name + ' en esta web.' + (S.get().user && TC.api.emailReady() ? ' Para dejar de recibir correos, toca “Unsubscribe” (darse de baja) al final de cualquiera de ellos.' : ''));
         renderResults();
       };
       ui.$$('[data-cmp]', box).forEach(function (c) { c.onchange = function () { TC.compare.toggle(cat.id, c.dataset.cmp, c); }; });

@@ -83,7 +83,7 @@
     var acc = user ?
       '<div class="panel"><h2>Mi cuenta</h2><p><b>' + esc(user.email) + '</b></p>' +
         '<p class="muted">Aceptaste la Política de Privacidad y la Política de Uso el ' + esc(u.dateTime(user.acceptedAt)) + '.</p>' +
-        '<h3>Dejar de recibir correos</h3><p>Abre cualquier correo de TasaClara y toca el enlace para darte de baja que está al final. Dejar de seguir una categoría aquí cambia lo que ves en esta web, pero no detiene los correos.</p>' +
+        '<h3>Dejar de recibir correos</h3><p>Abre cualquier correo de TasaClara y toca “Unsubscribe” (darse de baja), al final del mensaje. Dejar de seguir una categoría aquí cambia lo que ves en esta web, pero no detiene los correos.</p>' +
         '<h3>Borrar tu correo de nuestra lista</h3><p>Escríbenos a ' + mailLink(user.email) + ' desde ese mismo correo y lo eliminamos.</p>' +
         '<div class="row-btns"><button class="btn soft" id="al-out">Cerrar sesión</button><button class="link danger" id="al-del">Borrar mis datos de este dispositivo</button></div></div>'
       : '<div class="panel invite">' + ui.icon('bell', 'big') + '<h2>Activa alertas automáticas</h2><p>Crea tu cuenta con tu correo y te avisaremos cuando cambien las tasas de las categorías que sigues.</p><button class="btn cta" id="al-create">Crear cuenta</button></div>';
@@ -109,7 +109,7 @@
     if (ui.$('#al-create')) ui.$('#al-create').onclick = function () { TC.account.open(); };
     if (ui.$('#al-out')) ui.$('#al-out').onclick = function () { S.set({ user: null }); ui.toast('Sesión cerrada'); re(); };
     if (ui.$('#al-del')) ui.$('#al-del').onclick = function () {
-      var md = ui.modal('<h2>¿Borrar tus datos de este dispositivo?</h2><p>Se borrarán de este navegador tu correo, categorías seguidas, novedades, búsquedas e historial.</p><p><b>Esto no detiene los correos.</b> Para eso usa el enlace de baja que trae cada correo, o escríbenos a ' + mailLink(S.get().user.email) + '.</p><div class="row-btns"><button class="btn soft" id="d-no">Cancelar</button><button class="btn cta" id="d-yes">Borrar</button></div>', { label: 'Borrar mis datos de este dispositivo' });
+      var md = ui.modal('<h2>¿Borrar tus datos de este dispositivo?</h2><p>Se borrarán de este navegador tu correo, categorías seguidas, novedades, búsquedas e historial.</p><p><b>Esto no detiene los correos.</b> Para eso toca “Unsubscribe” (darse de baja) al final de cualquier correo, o escríbenos a ' + mailLink(S.get().user.email) + '.</p><div class="row-btns"><button class="btn soft" id="d-no">Cancelar</button><button class="btn cta" id="d-yes">Borrar</button></div>', { label: 'Borrar mis datos de este dispositivo' });
       ui.$('#d-no', md.el).onclick = md.close;
       ui.$('#d-yes', md.el).onclick = function () { var e = S.get().user.email; TC.api.unsubscribe(e); S.reset(); S.set({ authPromptSeen: true }); md.close(); ui.toast('Datos borrados de este dispositivo'); re(); };
     };
